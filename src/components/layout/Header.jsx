@@ -1,0 +1,123 @@
+import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { Menu, Search, X } from 'lucide-react'
+import { AnimatePresence, motion } from 'framer-motion'
+import logo from '../../assets/logo.png'
+
+export default function Header() {
+    const [isScrolled, setIsScrolled] = useState(false)
+    const [isVisible, setIsVisible] = useState(true)
+    const [lastScrollY, setLastScrollY] = useState(0)
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY
+
+            // Top of page
+            if (currentScrollY < 50) {
+                setIsScrolled(false)
+                setIsVisible(true)
+            } else {
+                setIsScrolled(true)
+                // Scroll down = hide, scroll up = show
+                if (currentScrollY > lastScrollY) {
+                    setIsVisible(false)
+                } else {
+                    setIsVisible(true)
+                }
+            }
+            setLastScrollY(currentScrollY)
+        }
+
+        window.addEventListener('scroll', handleScroll, { passive: true })
+        return () => window.removeEventListener('scroll', handleScroll)
+    }, [lastScrollY])
+
+    return (
+        <>
+
+            {/* Main Header */}
+            <header
+                className={`sticky top-0 z-40 w-full transition-all duration-300 ease-in-out bg-black text-white ${isVisible ? 'translate-y-0' : '-translate-y-full'
+                    } ${isScrolled ? 'shadow-md py-3' : 'py-5'}`}
+            >
+                <div className="container mx-auto px-4 flex justify-between items-center">
+                    {/* Mobile Menu Icon */}
+                    <button
+                        className="lg:hidden p-2"
+                        onClick={() => setIsMobileMenuOpen(true)}
+                    >
+                        <Menu size={24} />
+                    </button>
+
+                    {/* Logo & Tagline */}
+                    <Link to="/" className="flex items-center justify-center space-x-3">
+                        <img src={logo} alt="Duabooo logo" className="h-10 md:h-12 w-auto object-contain" />
+                        <div className="flex flex-col">
+                            <span className="text-2xl font-bold tracking-widest text-[#FFD700] font-brand">Duabooo</span>
+                            <span className="text-[10px] md:text-xs text-brand-mint-light tracking-wide italic">Let's Giggle, Wiggle, Snuggle</span>
+                        </div>
+                    </Link>
+
+                    {/* Desktop Nav */}
+                    <nav className="hidden lg:flex space-x-8 text-sm font-medium">
+                        <Link to="/" className="hover:text-brand-mint transition">Home</Link>
+                        <Link to="/about" className="hover:text-brand-mint transition">About Us</Link>
+                        <Link to="/founder-message" className="hover:text-brand-mint transition">Founder's Message</Link>
+                        <Link to="/vision-mission" className="hover:text-brand-mint transition">Vision & Mission</Link>
+                    </nav>
+
+                    {/* Icons Context */}
+                    <div className="flex items-center space-x-4">
+                        <button className="p-2 hover:text-brand-mint transition">
+                            <Search size={20} />
+                        </button>
+                        {/* Note: Cart icon omitted as requested for 'Buy on WhatsApp' flow */}
+                    </div>
+                </div>
+            </header>
+
+            {/* Mobile Menu Overlay */}
+            <AnimatePresence>
+                {isMobileMenuOpen && (
+                    <>
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 0.5 }}
+                            exit={{ opacity: 0 }}
+                            className="fixed inset-0 bg-black z-50 lg:hidden"
+                            onClick={() => setIsMobileMenuOpen(false)}
+                        />
+                        <motion.div
+                            initial={{ x: '-100%' }}
+                            animate={{ x: 0 }}
+                            exit={{ x: '-100%' }}
+                            transition={{ type: 'tween', duration: 0.3 }}
+                            className="fixed inset-y-0 left-0 w-3/4 max-w-sm bg-white z-50 shadow-xl flex flex-col lg:hidden"
+                        >
+                            <div className="p-4 flex justify-between items-center border-b">
+                                <div className="flex flex-col">
+                                    <div className="flex items-center space-x-2">
+                                        <img src={logo} alt="Duabooo logo" className="h-8 w-auto object-contain" />
+                                        <span className="text-xl font-bold tracking-widest text-[#FFD700] font-brand">Duabooo</span>
+                                    </div>
+                                    <span className="text-[10px] text-gray-500 tracking-wide italic mt-1 ml-10">Let's Giggle, Wiggle, Snuggle</span>
+                                </div>
+                                <button onClick={() => setIsMobileMenuOpen(false)}>
+                                    <X size={24} />
+                                </button>
+                            </div>
+                            <div className="flex flex-col p-4 space-y-4">
+                                <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">Home</Link>
+                                <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">About Us</Link>
+                                <Link to="/founder-message" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">Founder's Message</Link>
+                                <Link to="/vision-mission" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">Vision & Mission</Link>
+                            </div>
+                        </motion.div>
+                    </>
+                )}
+            </AnimatePresence>
+        </>
+    )
+}

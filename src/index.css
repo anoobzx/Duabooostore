@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-mint: #98ff98;
+  --color-brand-mint-light: #baffba;
+  --color-brand-mint-dark: #70cc70;
+  --color-brand-gold: #d4af37;
+  --color-brand-gold-light: #f3d673;
+  --color-brand-gold-dark: #a88825;
+  --font-brand: "Alfa Slab One", serif;
+  --font-hero: "Playfair Display", serif;
+}
+
+body {
+  @apply text-gray-900 bg-white font-sans;
+}
