@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Facebook, Instagram, MessageCircle } from 'lucide-react'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/Logo.png'
 
 export default function Footer() {
     return (
