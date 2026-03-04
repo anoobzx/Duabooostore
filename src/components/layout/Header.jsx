@@ -1,14 +1,28 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
-import { Menu, Search, X } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Menu, Search, X, ChevronDown } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import logo from '../../assets/logo.png'
+
+const CATEGORIES = [
+    'BABY SUITS',
+    'BOYS SET (2-8Y)',
+    'BOYS SET (8-16Y)',
+    'Baby Sets',
+    'NIGHTWEAR',
+    'GIRLS SET(8-16Y)',
+    'ACTIVE WEAR',
+    'Duabooo specials'
+];
 
 export default function Header() {
     const [isScrolled, setIsScrolled] = useState(false)
     const [isVisible, setIsVisible] = useState(true)
     const [lastScrollY, setLastScrollY] = useState(0)
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+    const [isSearchOpen, setIsSearchOpen] = useState(false)
+    const [searchQuery, setSearchQuery] = useState('')
+    const navigate = useNavigate()
 
     useEffect(() => {
         const handleScroll = () => {
@@ -33,6 +47,15 @@ export default function Header() {
         window.addEventListener('scroll', handleScroll, { passive: true })
         return () => window.removeEventListener('scroll', handleScroll)
     }, [lastScrollY])
+
+    const handleSearchSubmit = (e) => {
+        e.preventDefault()
+        if (searchQuery.trim()) {
+            navigate(`/category/${encodeURIComponent(searchQuery.trim())}`)
+            setIsSearchOpen(false)
+            setSearchQuery('')
+        }
+    }
 
     return (
         <>
@@ -61,19 +84,52 @@ export default function Header() {
                     </Link>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden lg:flex space-x-8 text-sm font-medium">
+                    <nav className="hidden lg:flex space-x-8 text-sm font-medium items-center">
                         <Link to="/" className="hover:text-brand-mint transition">Home</Link>
+
+                        {/* Shop Dropdown */}
+                        <div className="relative group py-2">
+                            <button className="flex items-center hover:text-brand-mint transition cursor-pointer">
+                                Shop <ChevronDown size={14} className="ml-1" />
+                            </button>
+                            <div className="absolute top-full left-0 w-64 bg-white text-black shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 flex flex-col pt-2 pb-2 z-50 rounded-b-md border-t-2 border-brand-mint">
+                                {CATEGORIES.map(cat => (
+                                    <Link
+                                        key={cat}
+                                        to={`/category/${encodeURIComponent(cat)}`}
+                                        className="px-6 py-3 hover:bg-gray-50 hover:text-brand-gold transition text-sm font-semibold border-b border-gray-100 last:border-0 uppercase tracking-wide"
+                                    >
+                                        {cat}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+
                         <Link to="/about" className="hover:text-brand-mint transition">About Us</Link>
                         <Link to="/founder-message" className="hover:text-brand-mint transition">Founder's Message</Link>
                         <Link to="/vision-mission" className="hover:text-brand-mint transition">Vision & Mission</Link>
                     </nav>
 
                     {/* Icons Context */}
-                    <div className="flex items-center space-x-4">
-                        <button className="p-2 hover:text-brand-mint transition">
-                            <Search size={20} />
+                    <div className="flex items-center space-x-4 relative">
+                        <form
+                            onSubmit={handleSearchSubmit}
+                            className={`flex items-center transition-all duration-300 absolute right-12 bg-gray-900 rounded-full overflow-hidden ${isSearchOpen ? 'w-48 sm:w-64 opacity-100 px-3 py-1 ring-1 ring-brand-mint' : 'w-0 opacity-0 px-0'}`}
+                        >
+                            <input
+                                type="text"
+                                placeholder="Search products..."
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                className={`w-full bg-transparent border-none outline-none text-white text-sm placeholder-gray-400 ${isSearchOpen ? 'visible' : 'invisible'}`}
+                            />
+                        </form>
+                        <button
+                            onClick={() => setIsSearchOpen(!isSearchOpen)}
+                            className="p-2 hover:text-brand-mint transition relative z-10 bg-black/50 rounded-full"
+                        >
+                            {isSearchOpen ? <X size={20} /> : <Search size={20} />}
                         </button>
-                        {/* Note: Cart icon omitted as requested for 'Buy on WhatsApp' flow */}
                     </div>
                 </div>
             </header>
@@ -108,11 +164,28 @@ export default function Header() {
                                     <X size={24} />
                                 </button>
                             </div>
-                            <div className="flex flex-col p-4 space-y-4">
-                                <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">Home</Link>
-                                <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">About Us</Link>
-                                <Link to="/founder-message" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">Founder's Message</Link>
-                                <Link to="/vision-mission" onClick={() => setIsMobileMenuOpen(false)} className="text-lg">Vision & Mission</Link>
+                            <div className="flex flex-col p-4 space-y-4 overflow-y-auto pb-24">
+                                <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium">Home</Link>
+
+                                <div className="flex flex-col space-y-2 mt-2">
+                                    <span className="text-sm font-bold text-gray-400 uppercase tracking-wider">Shop</span>
+                                    <div className="flex flex-col pl-4 space-y-4 border-l-2 border-gray-100 py-2">
+                                        {CATEGORIES.map(cat => (
+                                            <Link
+                                                key={cat}
+                                                to={`/category/${encodeURIComponent(cat)}`}
+                                                onClick={() => setIsMobileMenuOpen(false)}
+                                                className="text-gray-700 hover:text-brand-gold font-medium uppercase text-sm tracking-wide"
+                                            >
+                                                {cat}
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <Link to="/about" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium pt-2 border-t border-gray-100">About Us</Link>
+                                <Link to="/founder-message" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium">Founder's Message</Link>
+                                <Link to="/vision-mission" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium">Vision & Mission</Link>
                             </div>
                         </motion.div>
                     </>

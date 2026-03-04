@@ -19,8 +19,9 @@ export default function Footer() {
                             A modern kidswear brand blending comfort with timeless style. Crafted with care for playful days and special moments.
                         </p>
                         <div className="flex space-x-4">
-                            <a href="#" className="text-gray-400 hover:text-brand-mint transition"><Facebook size={20} /></a>
-                            <a href="#" className="text-gray-400 hover:text-brand-mint transition"><Instagram size={20} /></a>
+                            <a href="https://www.instagram.com/duabooo_/" target="_blank" rel="noopener noreferrer" aria-label="Duabooo Instagram" className="text-gray-400 hover:text-brand-mint transition">
+                                <Instagram size={20} />
+                            </a>
                         </div>
                     </div>
 
@@ -37,10 +38,10 @@ export default function Footer() {
                     <div>
                         <h4 className="font-semibold mb-6">Information</h4>
                         <ul className="space-y-3 text-sm text-gray-400">
-                            <li><a href="#" className="hover:text-brand-mint transition">Privacy Policy</a></li>
-                            <li><a href="#" className="hover:text-brand-mint transition">Refund Policy</a></li>
-                            <li><a href="#" className="hover:text-brand-mint transition">Shipping Policy</a></li>
-                            <li><a href="#" className="hover:text-brand-mint transition">Terms of Service</a></li>
+                            <li><Link to="/privacy-policy" className="hover:text-brand-mint transition">Privacy Policy</Link></li>
+                            <li><Link to="/refund-policy" className="hover:text-brand-mint transition">Refund Policy</Link></li>
+                            <li><Link to="/shipping-policy" className="hover:text-brand-mint transition">Shipping Policy</Link></li>
+                            <li><Link to="/terms-of-service" className="hover:text-brand-mint transition">Terms of Service</Link></li>
                         </ul>
                     </div>
 
@@ -74,7 +75,7 @@ export default function Footer() {
 
             {/* Floating WhatsApp Button */}
             <a
-                href="https://wa.me/something"
+                href="https://wa.me/971505713025"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition hover:-translate-y-1 transform z-50 flex items-center justify-center"

@@ -7,23 +7,39 @@ import boy1 from '../assets/boy1.webp'
 import boy2 from '../assets/boy2.webp'
 import girl1 from '../assets/girl1.webp'
 import girl2 from '../assets/girl2.webp'
+import hero1 from '../assets/hero1.webp'
+import hero2 from '../assets/hero2.webp'
+import hero3 from '../assets/hero3.webp'
+import hero4 from '../assets/hero4.webp'
+import hero5 from '../assets/hero5.webp'
+import productsData from '../data/products.json'
 
 export default function Home() {
     const heroSlides = [
         {
-            image: "https://images.unsplash.com/photo-1519241047957-be31d7379a5d?w=1600&q=80",
-            title: "Ramadan Edit '25",
+            image: hero1,
+            title: "Ramadan Edit '26",
             subtitle: "Elegance for the little ones"
         },
         {
-            image: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=1600&q=80",
+            image: hero2,
             title: "Summer Collection",
             subtitle: "Bright, airy, and full of joy"
         },
         {
-            image: "https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=1600&q=80",
+            image: hero3,
             title: "Everyday Comfort",
             subtitle: "Perfect for their daily adventures"
+        },
+        {
+            image: hero4,
+            title: "Playful Prints",
+            subtitle: "Let their imagination run wild"
+        },
+        {
+            image: hero5,
+            title: "Special Occasions",
+            subtitle: "Memories that last a lifetime"
         }
     ];
 
@@ -108,26 +124,33 @@ export default function Home() {
                 <h2 className="text-center text-2xl font-bold tracking-widest mb-12">SHOP BY CATEGORY</h2>
                 <div className="flex flex-wrap justify-center gap-8 sm:gap-10 md:gap-12">
                     {[
-                        { name: 'BOYS SET (8-16Y)', img: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=500&q=80' },
-                        { name: 'BABY SUITS', img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&q=80' },
-                        { name: 'BOYS SET (2-8Y)', img: 'https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=500&q=80' },
-                        { name: 'NIGHTWEAR', img: 'https://images.unsplash.com/photo-1502759683299-cdcd6974244f?w=500&q=80' },
-                        { name: 'GIRLS SET(8-16Y)', img: 'https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=500&q=80' },
-                        { name: 'Baby Sets', img: 'https://images.unsplash.com/photo-1522771930-78848d526947?w=500&q=80' },
-                        { name: 'ACTIVE WEAR', img: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=500&q=80' },
-                        { name: 'Duabooo specials', img: 'https://images.unsplash.com/photo-1519241047957-be31d7379a5d?w=500&q=80' },
-                    ].map((cat, idx) => (
-                        <div key={idx} className="flex flex-col items-center group cursor-pointer w-24 sm:w-32 md:w-36 lg:w-40 text-center">
-                            <div className="w-full aspect-square overflow-hidden rounded-full mb-4 border-2 border-transparent group-hover:border-brand-gold transition-all duration-300">
-                                <img
-                                    src={cat.img}
-                                    alt={cat.name}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                                />
-                            </div>
-                            <h3 className="font-semibold text-xs lg:text-sm tracking-wide leading-tight uppercase">{cat.name}</h3>
-                        </div>
-                    ))}
+                        'BOYS SET (8-16Y)',
+                        'BABY SUITS',
+                        'BOYS SET (2-8Y)',
+                        'NIGHTWEAR',
+                        'GIRLS SET(8-16Y)',
+                        'ACTIVE WEAR',
+                        'Duabooo specials'
+                    ].map((catName, idx) => {
+                        const productWithImage = productsData.find(p => p.category === catName && p.image && !p.image.includes('unsplash'));
+                        const catImg = productWithImage ? productWithImage.image : 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&q=80';
+                        return (
+                            <Link
+                                to={`/category/${encodeURIComponent(catName)}`}
+                                key={idx}
+                                className="flex flex-col items-center group cursor-pointer w-24 sm:w-32 md:w-36 lg:w-40 text-center"
+                            >
+                                <div className="w-full aspect-square overflow-hidden rounded-full mb-4 border-2 border-transparent group-hover:border-brand-gold transition-all duration-300">
+                                    <img
+                                        src={catImg}
+                                        alt={catName}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                                    />
+                                </div>
+                                <h3 className="font-semibold text-xs lg:text-sm tracking-wide leading-tight uppercase">{catName}</h3>
+                            </Link>
+                        )
+                    })}
                 </div>
             </section>
 
@@ -136,19 +159,17 @@ export default function Home() {
                 <div className="container mx-auto px-4">
                     <h2 className="text-center text-2xl font-bold tracking-widest mb-12">NEW IN</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        {[
-                            { id: '1', name: "Cute Nautical Print T-Shirt Set", price: 120, originalPrice: 150, isNew: true },
-                            { id: '2', name: "Boys Summer Vibes Set", price: 135, originalPrice: null, isNew: false },
-                            { id: '3', name: "Pink Occasion Dress", price: 210, originalPrice: 250, isNew: true },
-                            { id: '4', name: "Baby Boys Sailor Suit", price: 180, originalPrice: null, isNew: false }
-                        ].map((product) => (
-                            <ProductCard key={product.id} {...product} />
-                        ))}
+                        {productsData
+                            .filter(p => p.isNew)
+                            .slice(0, 4)
+                            .map((product) => (
+                                <ProductCard key={product.id} {...product} />
+                            ))}
                     </div>
                     <div className="text-center mt-12">
-                        <button className="border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
+                        <Link to="/category/New%20In" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
                             View All
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -158,19 +179,17 @@ export default function Home() {
                 <div className="container mx-auto px-4">
                     <h2 className="text-center text-2xl font-bold tracking-widest mb-12">BOYS COLLECTION</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        {[
-                            { id: 'b1', name: "Boys Classy Outfit", price: 145, image: boy1, isNew: true },
-                            { id: 'b2', name: "Boys Casual Set", price: 130, image: boy2, isNew: false },
-                            { id: 'b3', name: "Boys Summer Polo", price: 95, originalPrice: 120, isNew: false },
-                            { id: 'b4', name: "Boys Smart Chinos", price: 160, isNew: true }
-                        ].map((product) => (
-                            <ProductCard key={product.id} {...product} />
-                        ))}
+                        {productsData
+                            .filter(p => p.category && p.category.toLowerCase().includes('boys'))
+                            .slice(0, 4)
+                            .map((product) => (
+                                <ProductCard key={product.id} {...product} />
+                            ))}
                     </div>
                     <div className="text-center mt-12">
-                        <button className="border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
+                        <Link to="/category/BOYS%20SET%20(8-16Y)" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
                             View All Boys
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>
@@ -180,19 +199,17 @@ export default function Home() {
                 <div className="container mx-auto px-4">
                     <h2 className="text-center text-2xl font-bold tracking-widest mb-12">GIRLS COLLECTION</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        {[
-                            { id: 'g1', name: "Girls Floral Dress", price: 180, image: girl1, isNew: true },
-                            { id: 'g2', name: "Girls Elegant Outfit", price: 210, image: girl2, isNew: false },
-                            { id: 'g3', name: "Girls Summer Top", price: 110, originalPrice: 135, isNew: false },
-                            { id: 'g4', name: "Girls Party Skirt", price: 155, isNew: true }
-                        ].map((product) => (
-                            <ProductCard key={product.id} {...product} />
-                        ))}
+                        {productsData
+                            .filter(p => p.category && p.category.toLowerCase().includes('girls'))
+                            .slice(0, 4)
+                            .map((product) => (
+                                <ProductCard key={product.id} {...product} />
+                            ))}
                     </div>
                     <div className="text-center mt-12">
-                        <button className="border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
+                        <Link to="/category/GIRLS%20SET(8-16Y)" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
                             View All Girls
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </section>

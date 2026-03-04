@@ -1,16 +1,19 @@
 import { Routes, Route } from 'react-router-dom'
+import ScrollToTop from './components/layout/ScrollToTop'
 import Header from './components/layout/Header'
 import Footer from './components/layout/Footer'
 import Home from './pages/Home'
 import AboutUs from './pages/AboutUs'
 import FounderMessage from './pages/FounderMessage'
 import VisionMission from './pages/VisionMission'
-
+import Category from './pages/Category'
 import ProductDetail from './pages/ProductDetail'
+import PolicyPage from './pages/PolicyPage'
 
 function App() {
   return (
     <div className="flex flex-col min-h-screen">
+      <ScrollToTop />
       <Header />
       <main className="flex-grow">
         <Routes>
@@ -18,7 +21,14 @@ function App() {
           <Route path="/about" element={<AboutUs />} />
           <Route path="/founder-message" element={<FounderMessage />} />
           <Route path="/vision-mission" element={<VisionMission />} />
+          <Route path="/category/:categoryName" element={<Category />} />
           <Route path="/product/:id" element={<ProductDetail />} />
+
+          {/* Policy Pages */}
+          <Route path="/privacy-policy" element={<PolicyPage title="Privacy Policy" />} />
+          <Route path="/refund-policy" element={<PolicyPage title="Refund Policy" />} />
+          <Route path="/shipping-policy" element={<PolicyPage title="Shipping Policy" />} />
+          <Route path="/terms-of-service" element={<PolicyPage title="Terms of Service" />} />
         </Routes>
       </main>
       <Footer />

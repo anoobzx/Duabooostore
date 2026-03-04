@@ -10,27 +10,22 @@ export default function AboutUs() {
         >
             <div className="max-w-3xl mx-auto text-center">
                 <h1 className="text-4xl font-bold text-brand-gold mb-8">About Duabooo</h1>
-                <div className="space-y-6 text-gray-600 leading-relaxed text-lg text-left">
+                <div className="space-y-6 text-gray-700 leading-relaxed text-lg text-left font-light">
                     <p>
-                        Welcome to Duabooo, a modern kidswear brand that brings comfort and timeless style to the heart of the UAE.
-                        Born from a passion for quality and design, our collections are carefully curated for playful days, special
-                        family moments, and everything in between.
+                        Duabooo is a dedicated children’s apparel brand committed to redefining quality, comfort, and style for kids aged 0 to 14 years. Established with a clear vision for excellence, Duabooo was created to meet the growing demand for premium, reliable, and thoughtfully designed children’s clothing.
                     </p>
                     <p>
-                        Our journey began with a simple belief: children's clothing should be as vibrant and dynamic as their
-                        imaginations, without ever compromising on quality. Every piece is designed to ensure maximum comfort while
-                        reflecting everyday elegance.
+                        At Duabooo, we understand that children’s wear must combine durability with comfort, and style with practicality. Our collections are carefully developed to support every stage of childhood — from newborn essentials to fashion-forward designs for growing boys and girls. Each garment reflects our commitment to high-quality fabrics, superior craftsmanship, and attention to detail.
                     </p>
-                    <div className="my-12">
-                        <img
-                            src="https://images.unsplash.com/photo-1471286174890-9c112cbcd5b5?w=1000&q=80"
-                            alt="Our Journey"
-                            className="w-full h-auto rounded-lg shadow-md"
-                        />
-                    </div>
+
                     <p>
-                        At Duabooo, we celebrate the joy of childhood. Thank you for making us a part of your family's precious
-                        memories.
+                        We offer a wide variety of apparel for both boys and girls, ensuring versatility for everyday wear, special occasions, and seasonal needs. Our focus remains on delivering products that parents can trust and children can feel confident wearing.
+                    </p>
+                    <p>
+                        Driven by strong leadership and a forward-looking growth strategy, Duabooo is building a brand foundation based on integrity, innovation, and customer satisfaction. We aim to establish ourselves as a well-respected and recognized name in the children’s fashion industry by consistently maintaining high standards and exceeding expectations.
+                    </p>
+                    <p>
+                        As we continue to expand, our commitment remains unwavering: to provide exceptional value, sustainable growth, and a lasting positive impact in the market. Duabooo is not just a clothing brand — it is a promise of quality, reliability, and continuous progress.
                     </p>
                 </div>
             </div>

@@ -34,16 +34,20 @@ export default function VisionMission() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="text-center max-w-4xl mx-auto mb-20 p-12 bg-gray-50 rounded-2xl"
+                className="text-center md:text-left max-w-5xl mx-auto mb-20 p-8 md:p-12 bg-gray-50 rounded-2xl shadow-sm"
             >
-                <h2 className="text-sm font-bold tracking-widest text-brand-mint-dark mb-4">OUR VISION</h2>
-                <h3 className="text-3xl md:text-5xl font-bold text-gray-900 mb-8">
-                    To be the leading choice for families who seek elegance without compromising on childhood comfort.
-                </h3>
-                <p className="text-gray-600 text-lg">
-                    We envision a world where children's clothing is not just functional, but an expression of joy,
-                    creativity, and the beautiful innocence of youth.
-                </p>
+                <h2 className="text-sm font-bold tracking-widest text-brand-mint-dark mb-6 text-center">OUR VISION</h2>
+                <div className="space-y-6 text-gray-700 text-lg font-light leading-relaxed">
+                    <p className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 text-center leading-snug">
+                        At Duabooo, our vision is to establish a globally recognized and highly respected children’s apparel brand, defined by excellence in quality, innovation, and trust.
+                    </p>
+                    <p>
+                        We aspire to become a market leader in kidswear for ages 0–14, setting new standards in design, durability, and comfort. Our goal is to build a brand that represents integrity, consistency, and long-term value — earning the confidence of parents and the loyalty of families worldwide.
+                    </p>
+                    <p>
+                        Through strategic growth, continuous innovation, and an unwavering commitment to quality, Duabooo aims to shape the future of children’s fashion with purpose and responsibility.
+                    </p>
+                </div>
             </motion.section>
 
             {/* Mission Section */}
@@ -52,13 +56,44 @@ export default function VisionMission() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="text-center max-w-4xl mx-auto mb-20"
+                className="max-w-5xl mx-auto mb-20"
             >
-                <h2 className="text-sm font-bold tracking-widest text-brand-mint-dark mb-4">OUR MISSION</h2>
-                <p className="text-xl text-gray-800 leading-relaxed font-medium">
-                    "To craft high-quality, comfortable, and stylish kidswear that celebrates every milestone,
-                    supports active play, and builds lasting memories for families."
-                </p>
+                <h2 className="text-sm font-bold tracking-widest text-brand-mint-dark mb-8 text-center">OUR MISSION</h2>
+                <div className="space-y-8 text-gray-700 text-lg font-light leading-relaxed">
+                    <p className="text-xl md:text-2xl font-medium text-gray-900 text-center">
+                        Duabooo’s mission is to deliver premium-quality clothing for boys and girls aged 0 to 14, combining superior craftsmanship with modern design.
+                    </p>
+
+                    <div className="bg-white p-8 md:p-10 border border-gray-100 shadow-sm rounded-xl">
+                        <p className="font-semibold text-gray-800 mb-6">We are committed to:</p>
+                        <ul className="space-y-4">
+                            <li className="flex items-start">
+                                <span className="text-brand-gold mr-3 mt-1">✦</span>
+                                <span>Maintaining the highest standards in fabric quality, safety, and durability</span>
+                            </li>
+                            <li className="flex items-start">
+                                <span className="text-brand-gold mr-3 mt-1">✦</span>
+                                <span>Offering a diverse and versatile product range for every stage of childhood</span>
+                            </li>
+                            <li className="flex items-start">
+                                <span className="text-brand-gold mr-3 mt-1">✦</span>
+                                <span>Ensuring comfort, functionality, and style in every garment</span>
+                            </li>
+                            <li className="flex items-start">
+                                <span className="text-brand-gold mr-3 mt-1">✦</span>
+                                <span>Operating with integrity, transparency, and customer-focused service</span>
+                            </li>
+                            <li className="flex items-start">
+                                <span className="text-brand-gold mr-3 mt-1">✦</span>
+                                <span>Building sustainable growth through innovation and operational excellence</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <p className="text-center italic">
+                        We believe that strong brands are built on trust, consistency, and performance. Duabooo is dedicated to becoming a benchmark in the children’s fashion industry by delivering exceptional value and creating lasting relationships with our customers and partners.
+                    </p>
+                </div>
             </motion.section>
 
             {/* Core Values Grid */}

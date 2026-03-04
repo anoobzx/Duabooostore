@@ -1,31 +1,40 @@
-import { useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useState, useEffect } from 'react'
+import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { MessageCircle } from 'lucide-react'
+import { MessageCircle, ArrowLeft } from 'lucide-react'
+import productsData from '../data/products.json'
 
 export default function ProductDetail() {
     const { id } = useParams()
 
-    // Dummy data
-    const product = {
-        id: id || '1',
-        name: "Boys 4 Pc Set Waistcoat, Shirt, Shorts & Bow Tie Set",
-        price: 185,
-        originalPrice: 220,
-        images: [
-            "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=800&q=80",
-            "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=800&q=80"
-        ],
-        sizes: ['2Y', '3Y', '4Y', '5Y', '6Y'],
-        description: "A complete formal set for your little one. Includes a tailored waistcoat, a crisp white shirt, comfortable shorts, and a matching bow tie. Perfect for special occasions and weddings."
-    }
-
+    const [product, setProduct] = useState(null)
     const [activeImage, setActiveImage] = useState(0)
-    const [selectedSize, setSelectedSize] = useState(product.sizes[0])
+    const [selectedSize, setSelectedSize] = useState('')
     const [quantity, setQuantity] = useState(1)
 
+    useEffect(() => {
+        const found = productsData.find(p => p.id === id)
+        if (found) {
+            // Guarantee an images array exists for the gallery
+            const productWithImages = {
+                ...found,
+                images: found.images || (found.image ? [found.image] : [
+                    "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=800&q=80",
+                    "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=800&q=80"
+                ])
+            }
+            setProduct(productWithImages)
+            if (productWithImages.sizes && productWithImages.sizes.length > 0) {
+                setSelectedSize(productWithImages.sizes[0])
+            }
+        } else {
+            setProduct(null)
+        }
+    }, [id])
+
     const handleWhatsAppPurchase = () => {
-        const phoneNumber = "971501234567" // Placeholder UAE number
+        if (!product) return;
+        const phoneNumber = "971505713025" // Official Duabooo Number
         const message = `Hi Duabooo, I would like to buy:
 Product: ${product.name}
 Size: ${selectedSize}
@@ -37,11 +46,22 @@ Link: ${window.location.href}
         window.open(whatsappUrl, '_blank')
     }
 
+    if (!product) {
+        return (
+            <div className="container mx-auto px-4 py-32 text-center min-h-[60vh]">
+                <h2 className="text-3xl font-bold mb-6">Product Not Found</h2>
+                <Link to="/" className="text-brand-gold hover:text-brand-gold-dark flex items-center justify-center gap-2 font-semibold">
+                    <ArrowLeft size={20} /> Return to Home
+                </Link>
+            </div>
+        )
+    }
+
     return (
         <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="container mx-auto px-4 py-12"
+            className="container mx-auto px-4 py-12 min-h-screen"
         >
             <div className="flex flex-col md:flex-row gap-12">
 
@@ -93,8 +113,8 @@ Link: ${window.location.href}
                                     key={size}
                                     onClick={() => setSelectedSize(size)}
                                     className={`px-4 py-2 border rounded-full text-sm font-medium transition ${selectedSize === size
-                                            ? 'border-brand-gold bg-brand-gold text-white'
-                                            : 'border-gray-300 hover:border-gray-900 text-gray-700'
+                                        ? 'border-brand-gold bg-brand-gold text-white'
+                                        : 'border-gray-300 hover:border-gray-900 text-gray-700'
                                         }`}
                                 >
                                     {size}
