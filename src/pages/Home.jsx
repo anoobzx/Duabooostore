@@ -45,6 +45,33 @@ export default function Home() {
 
     const [currentSlide, setCurrentSlide] = useState(0);
 
+    // Helper to get mixed category new products
+    const getMixedNewProducts = () => {
+        const newItems = productsData.filter(p => p.isNew && !p.isPj);
+        const mixed = [];
+        const seenCategories = new Set();
+
+        // Pass 1: Get one from each available category
+        for (const p of newItems) {
+            if (!seenCategories.has(p.category)) {
+                seenCategories.add(p.category);
+                mixed.push(p);
+                if (mixed.length === 4) break;
+            }
+        }
+
+        // Pass 2: Fill remaining slots if we didn't get 4 distinct categories
+        if (mixed.length < 4) {
+            for (const p of newItems) {
+                if (!mixed.find(m => m.id === p.id)) {
+                    mixed.push(p);
+                    if (mixed.length === 4) break;
+                }
+            }
+        }
+        return mixed;
+    };
+
     useEffect(() => {
         const timer = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
@@ -124,15 +151,13 @@ export default function Home() {
                 <h2 className="text-center text-2xl font-bold tracking-widest mb-12">SHOP BY CATEGORY</h2>
                 <div className="flex flex-wrap justify-center gap-8 sm:gap-10 md:gap-12">
                     {[
-                        'BOYS SET (8-16Y)',
-                        'BABY SUITS',
-                        'BOYS SET (2-8Y)',
-                        'NIGHTWEAR',
-                        'GIRLS SET(8-16Y)',
-                        'ACTIVE WEAR',
-                        'Duabooo specials'
+                        'Boys set (2-8 Y)',
+                        'Girls Set (2-8 Y)',
+                        'baby sets',
+                        'Boys Set (8-16 Y)',
+                        'Accessories'
                     ].map((catName, idx) => {
-                        const productWithImage = productsData.find(p => p.category === catName && p.image && !p.image.includes('unsplash'));
+                        const productWithImage = productsData.find(p => p.category === catName && p.image && !p.image.includes('unsplash') && !p.isPj);
                         const catImg = productWithImage ? productWithImage.image : 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&q=80';
                         return (
                             <Link
@@ -159,9 +184,7 @@ export default function Home() {
                 <div className="container mx-auto px-4">
                     <h2 className="text-center text-2xl font-bold tracking-widest mb-12">NEW IN</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        {productsData
-                            .filter(p => p.isNew)
-                            .slice(0, 4)
+                        {getMixedNewProducts()
                             .map((product) => (
                                 <ProductCard key={product.id} {...product} />
                             ))}
@@ -180,14 +203,14 @@ export default function Home() {
                     <h2 className="text-center text-2xl font-bold tracking-widest mb-12">BOYS COLLECTION</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                         {productsData
-                            .filter(p => p.category && p.category.toLowerCase().includes('boys'))
+                            .filter(p => p.category && p.category.toLowerCase().includes('boys') && !p.isPj)
                             .slice(0, 4)
                             .map((product) => (
                                 <ProductCard key={product.id} {...product} />
                             ))}
                     </div>
                     <div className="text-center mt-12">
-                        <Link to="/category/BOYS%20SET%20(8-16Y)" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
+                        <Link to="/category/Boys%20set%20(2-8%20Y)" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
                             View All Boys
                         </Link>
                     </div>
@@ -200,14 +223,14 @@ export default function Home() {
                     <h2 className="text-center text-2xl font-bold tracking-widest mb-12">GIRLS COLLECTION</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                         {productsData
-                            .filter(p => p.category && p.category.toLowerCase().includes('girls'))
+                            .filter(p => p.category && p.category.toLowerCase().includes('girls') && !p.isPj)
                             .slice(0, 4)
                             .map((product) => (
                                 <ProductCard key={product.id} {...product} />
                             ))}
                     </div>
                     <div className="text-center mt-12">
-                        <Link to="/category/GIRLS%20SET(8-16Y)" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
+                        <Link to="/category/Girls%20Set%20(2-8%20Y)" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">
                             View All Girls
                         </Link>
                     </div>

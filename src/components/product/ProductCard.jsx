@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-export default function ProductCard({ id, name, price, originalPrice, image, images, isNew }) {
+export default function ProductCard({ id, name, price, originalPrice, image, images, isNew, brand }) {
     const primaryImage = images && images.length > 0 ? images[0] : (image || `https://images.unsplash.com/photo-1522771930-78848d9293e8?w=500&q=80&sig=${id}`);
     const hoverImage = images && images.length > 1 ? images[1] : primaryImage;
 
@@ -24,7 +24,7 @@ export default function ProductCard({ id, name, price, originalPrice, image, ima
                         />
                     )}
                 </div>
-                <div className="text-sm text-gray-500 mb-1">Duabooo</div>
+                <div className="text-sm text-gray-500 mb-1">{brand || 'Duabooo'}</div>
                 <h3 className="font-semibold text-sm mb-2 line-clamp-2">{name}</h3>
                 <div className="flex items-center space-x-2">
                     {originalPrice && (

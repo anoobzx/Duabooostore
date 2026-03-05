@@ -8,6 +8,7 @@ import FounderMessage from './pages/FounderMessage'
 import VisionMission from './pages/VisionMission'
 import Category from './pages/Category'
 import ProductDetail from './pages/ProductDetail'
+import Search from './pages/Search'
 import PolicyPage from './pages/PolicyPage'
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
           <Route path="/vision-mission" element={<VisionMission />} />
           <Route path="/category/:categoryName" element={<Category />} />
           <Route path="/product/:id" element={<ProductDetail />} />
+          <Route path="/search" element={<Search />} />
 
           {/* Policy Pages */}
           <Route path="/privacy-policy" element={<PolicyPage title="Privacy Policy" />} />

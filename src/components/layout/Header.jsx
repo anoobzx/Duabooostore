@@ -5,14 +5,11 @@ import { AnimatePresence, motion } from 'framer-motion'
 import logo from '../../assets/logo.png'
 
 const CATEGORIES = [
-    'BABY SUITS',
-    'BOYS SET (2-8Y)',
-    'BOYS SET (8-16Y)',
-    'Baby Sets',
-    'NIGHTWEAR',
-    'GIRLS SET(8-16Y)',
-    'ACTIVE WEAR',
-    'Duabooo specials'
+    'baby sets',
+    'Boys set (2-8 Y)',
+    'Girls Set (2-8 Y)',
+    'Accessories',
+    'Boys Set (8-16 Y)'
 ];
 
 export default function Header() {
@@ -51,7 +48,7 @@ export default function Header() {
     const handleSearchSubmit = (e) => {
         e.preventDefault()
         if (searchQuery.trim()) {
-            navigate(`/category/${encodeURIComponent(searchQuery.trim())}`)
+            navigate(`/search?q=${encodeURIComponent(searchQuery.trim())}`)
             setIsSearchOpen(false)
             setSearchQuery('')
         }

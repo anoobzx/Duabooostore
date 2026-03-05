@@ -16,12 +16,23 @@ export default function ProductDetail() {
         const found = productsData.find(p => p.id === id)
         if (found) {
             // Guarantee an images array exists for the gallery
-            const productWithImages = {
-                ...found,
-                images: found.images || (found.image ? [found.image] : [
+            let imagesArray = []
+            if (Array.isArray(found.images)) {
+                imagesArray = found.images
+            } else if (found.images && typeof found.images === 'object') {
+                imagesArray = Object.values(found.images)
+            } else if (found.image) {
+                imagesArray = [found.image]
+            } else {
+                imagesArray = [
                     "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?w=800&q=80",
                     "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?w=800&q=80"
-                ])
+                ]
+            }
+
+            const productWithImages = {
+                ...found,
+                images: imagesArray
             }
             setProduct(productWithImages)
             if (productWithImages.sizes && productWithImages.sizes.length > 0) {
@@ -66,33 +77,41 @@ Link: ${window.location.href}
             <div className="flex flex-col md:flex-row gap-12">
 
                 {/* Image Gallery */}
-                <div className="w-full md:w-1/2 flex flex-col-reverse md:flex-row gap-4">
-                    <div className="flex md:flex-col gap-4 overflow-x-auto md:w-24">
-                        {product.images.map((img, idx) => (
-                            <button
-                                key={idx}
-                                onClick={() => setActiveImage(idx)}
-                                className={`border-2 ${activeImage === idx ? 'border-brand-gold' : 'border-transparent'} flex-shrink-0 w-20 aspect-[3/4] overflow-hidden`}
-                            >
-                                <img src={img} alt={`Thumbnail ${idx}`} className="w-full h-full object-cover" />
-                            </button>
-                        ))}
-                    </div>
-                    <div className="w-full bg-gray-50 aspect-[3/4] relative">
-                        <span className="absolute top-4 left-4 bg-white/80 px-3 py-1 text-sm font-bold z-10 rounded-full">
-                            {activeImage + 1} / {product.images.length}
-                        </span>
+                <div className="w-full md:w-1/2 flex flex-col-reverse md:flex-row gap-6">
+                    {/* Thumbnails (Only show if >1 image ) */}
+                    {product.images.length > 1 && (
+                        <div className="flex md:flex-col gap-3 overflow-x-auto md:w-24 pb-2 md:pb-0 scrollbar-hide">
+                            {product.images.map((img, idx) => (
+                                <button
+                                    key={idx}
+                                    onClick={() => setActiveImage(idx)}
+                                    className={`border-2 ${activeImage === idx ? 'border-brand-gold' : 'border-transparent'} flex-shrink-0 w-20 rounded-md aspect-[3/4] overflow-hidden transition hover:opacity-80`}
+                                >
+                                    <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                                </button>
+                            ))}
+                        </div>
+                    )}
+
+                    {/* Main Image */}
+                    <div className="w-full bg-gray-50 relative flex items-center justify-center rounded-xl overflow-hidden" style={{ maxHeight: '65vh' }}>
+                        {product.images.length > 1 && (
+                            <span className="absolute top-4 left-4 bg-white/90 px-3 py-1 text-sm font-bold z-10 rounded-full shadow-sm">
+                                {activeImage + 1} / {product.images.length}
+                            </span>
+                        )}
                         <img
                             src={product.images[activeImage]}
                             alt={product.name}
-                            className="w-full h-full object-cover"
+                            className="max-h-full max-w-full object-contain"
+                            style={{ maxHeight: '65vh' }}
                         />
                     </div>
                 </div>
 
                 {/* Product Info */}
                 <div className="w-full md:w-1/2 flex flex-col pt-4">
-                    <div className="text-sm tracking-widest text-brand-mint-dark font-bold mb-2">DUABOOO</div>
+                    <div className="text-sm tracking-widest text-brand-mint-dark font-bold mb-2 uppercase">{product.brand || 'DUABOOO'}</div>
                     <h1 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4">{product.name}</h1>
 
                     <div className="flex items-center space-x-4 mb-8">
@@ -147,9 +166,55 @@ Link: ${window.location.href}
                         Buy on WhatsApp
                     </button>
 
-                    <div className="prose prose-sm text-gray-600">
-                        <h3 className="text-black font-semibold mb-2">Description</h3>
-                        <p>{product.description}</p>
+                    <div className="mt-8 space-y-4">
+                        {product.description && (
+                            <div className="prose prose-sm text-gray-600 mb-6">
+                                <h3 className="text-black font-semibold mb-2">Description</h3>
+                                <p>{product.description}</p>
+                            </div>
+                        )}
+
+                        {product.key_features && (
+                            <details className="group border-b border-gray-200 pb-4" open>
+                                <summary className="flex justify-between items-center font-semibold cursor-pointer list-none">
+                                    <span>Key Features</span>
+                                    <span className="transition group-open:rotate-180">
+                                        <svg fill="none" height="24" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                                    </span>
+                                </summary>
+                                <div className="text-gray-600 mt-3 whitespace-pre-line text-sm leading-relaxed">
+                                    {product.key_features}
+                                </div>
+                            </details>
+                        )}
+
+                        {product.care_instructions && (
+                            <details className="group border-b border-gray-200 pb-4">
+                                <summary className="flex justify-between items-center font-semibold cursor-pointer list-none">
+                                    <span>Care Instructions</span>
+                                    <span className="transition group-open:rotate-180">
+                                        <svg fill="none" height="24" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                                    </span>
+                                </summary>
+                                <div className="text-gray-600 mt-3 whitespace-pre-line text-sm leading-relaxed">
+                                    {product.care_instructions}
+                                </div>
+                            </details>
+                        )}
+
+                        {product.fabrics && (
+                            <details className="group border-b border-gray-200 pb-4">
+                                <summary className="flex justify-between items-center font-semibold cursor-pointer list-none">
+                                    <span>Fabrics & Materials</span>
+                                    <span className="transition group-open:rotate-180">
+                                        <svg fill="none" height="24" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                                    </span>
+                                </summary>
+                                <div className="text-gray-600 mt-3 whitespace-pre-line text-sm leading-relaxed">
+                                    {product.fabrics}
+                                </div>
+                            </details>
+                        )}
                     </div>
 
                 </div>

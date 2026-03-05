@@ -14,10 +14,18 @@ export default function Category() {
     const decodedCategoryName = decodeURIComponent(categoryName)
 
     useEffect(() => {
-        // Filter the main database for products matching this exact category string
-        const matches = productsData.filter(
-            p => p.category && p.category.toLowerCase() === decodedCategoryName.toLowerCase()
-        )
+        let matches = []
+        if (decodedCategoryName.toLowerCase() === 'new in') {
+            // Get all valid new items
+            const newItems = productsData.filter(p => p.isNew && !p.isPj)
+            // Shuffle them randomly and pick 10
+            matches = [...newItems].sort(() => 0.5 - Math.random()).slice(0, 10)
+        } else {
+            // Filter the main database for products matching this exact category string
+            matches = productsData.filter(
+                p => p.category && p.category.toLowerCase() === decodedCategoryName.toLowerCase()
+            )
+        }
         setFilteredProducts(matches)
     }, [decodedCategoryName])
 
