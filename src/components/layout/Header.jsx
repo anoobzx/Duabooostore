@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Menu, Search, X, ChevronDown } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
-import logo from '../../assets/logo.png'
+import logo from '../../assets/Logo.png'
 
 const CATEGORIES = [
     'baby sets',
