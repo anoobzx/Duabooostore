@@ -44,6 +44,7 @@ export default function Home() {
     ];
 
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [showPromoPopup, setShowPromoPopup] = useState(true);
 
     // Helper to get mixed category new products
     const getMixedNewProducts = () => {
@@ -79,9 +80,65 @@ export default function Home() {
         return () => clearInterval(timer);
     }, [heroSlides.length]);
 
+    // Marquee content repeated for seamless loop
+    const marqueeContent = Array(10).fill("✨ LAUNCH OFFER: GET 10% OFF EVERYTHING! ✨");
+
     return (
         <div className="w-full relative overflow-x-hidden">
             <Butterfly />
+
+            {/* Bottom Corner Promo Popup */}
+            <AnimatePresence>
+                {showPromoPopup && (
+                    <motion.div
+                        initial={{ opacity: 0, y: 50, scale: 0.9 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 25, delay: 1 }}
+                        className="fixed bottom-6 right-6 z-50 bg-white rounded-xl shadow-2xl p-6 border-2 border-brand-gold w-72 md:w-80"
+                    >
+                        <button
+                            onClick={() => setShowPromoPopup(false)}
+                            className="absolute top-2 right-2 text-gray-400 hover:text-black transition"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                        <div className="text-center">
+                            <div className="text-3xl mb-2">🎉</div>
+                            <h3 className="font-bold text-lg mb-2 text-gray-900 leading-tight">Celebrate Our Launch!</h3>
+                            <p className="text-sm text-gray-600 mb-4">Enjoy a <span className="font-bold text-brand-gold">10% discount</span> on your entire first order.</p>
+                            <button
+                                onClick={() => {
+                                    setShowPromoPopup(false);
+                                    window.scrollTo({ top: document.querySelector('.category-grid')?.offsetTop || 500, behavior: 'smooth' });
+                                }}
+                                className="w-full bg-black text-white py-2 rounded-md font-medium text-sm hover:bg-brand-gold transition-colors duration-300"
+                            >
+                                Shop Collection
+                            </button>
+                        </div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {/* Launch Promo Marquee */}
+            <div className="w-full bg-brand-gold text-black py-2.5 z-20 relative overflow-hidden flex shadow-sm">
+                <motion.div
+                    animate={{ x: ["0%", "-50%"] }}
+                    transition={{
+                        repeat: Infinity,
+                        ease: "linear",
+                        duration: 15
+                    }}
+                    className="flex whitespace-nowrap"
+                >
+                    <div className="flex space-x-12 items-center text-sm md:text-base font-bold tracking-[0.2em] uppercase px-6">
+                        {marqueeContent.map((text, index) => (
+                            <span key={index}>{text}</span>
+                        ))}
+                    </div>
+                </motion.div>
+            </div>
 
             {/* Hero Slideshow */}
             <section className="relative w-full h-[70vh] bg-gray-200 flex items-center justify-center overflow-hidden">
@@ -153,11 +210,12 @@ export default function Home() {
                     {[
                         'Boys set (2-8 Y)',
                         'Girls Set (2-8 Y)',
+                        'Girls Dress',
                         'baby sets',
-                        'Boys Set (8-16 Y)',
+                        'Boys Set (8-14 Y)',
                         'Accessories'
                     ].map((catName, idx) => {
-                        const productWithImage = productsData.find(p => p.category === catName && p.image && !p.image.includes('unsplash') && !p.isPj);
+                        const productWithImage = productsData.find(p => p.category && p.category.toLowerCase() === catName.toLowerCase() && p.image && !p.image.includes('unsplash') && !p.isPj);
                         const catImg = productWithImage ? productWithImage.image : 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&q=80';
                         return (
                             <Link

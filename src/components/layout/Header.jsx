@@ -2,14 +2,15 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Menu, Search, X, ChevronDown } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
-import logo from '../../assets/Logo.png'
+import logo from '../../assets/logo.png'
 
 const CATEGORIES = [
     'baby sets',
     'Boys set (2-8 Y)',
     'Girls Set (2-8 Y)',
-    'Accessories',
-    'Boys Set (8-16 Y)'
+    'Girls Dress',
+    'Boys Set (8-14 Y)',
+    'Accessories'
 ];
 
 export default function Header() {
@@ -60,7 +61,7 @@ export default function Header() {
             {/* Main Header */}
             <header
                 className={`sticky top-0 z-40 w-full transition-all duration-300 ease-in-out bg-black text-white ${isVisible ? 'translate-y-0' : '-translate-y-full'
-                    } ${isScrolled ? 'shadow-md py-3' : 'py-5'}`}
+                    } ${isScrolled ? 'shadow-md py-2' : 'py-4'}`}
             >
                 <div className="container mx-auto px-4 flex justify-between items-center">
                     {/* Mobile Menu Icon */}
@@ -73,15 +74,15 @@ export default function Header() {
 
                     {/* Logo & Tagline */}
                     <Link to="/" className="flex items-center justify-center space-x-3">
-                        <img src={logo} alt="Duabooo logo" className="h-10 md:h-12 w-auto object-contain" />
+                        <img src={logo} alt="Duabooo logo" className="h-12 md:h-14 w-auto object-contain" />
                         <div className="flex flex-col">
-                            <span className="text-2xl font-bold tracking-widest text-[#FFD700] font-brand">Duabooo</span>
-                            <span className="text-[10px] md:text-xs text-brand-mint-light tracking-wide italic">Let's Giggle, Wiggle, Snuggle</span>
+                            <span className="text-3xl font-bold tracking-widest text-[#FFD700] font-brand">Duabooo</span>
+                            <span className="text-xs md:text-sm text-brand-mint-light tracking-wide italic">Let's Giggle, Wiggle, Snuggle</span>
                         </div>
                     </Link>
 
                     {/* Desktop Nav */}
-                    <nav className="hidden lg:flex space-x-8 text-sm font-medium items-center">
+                    <nav className="hidden lg:flex space-x-8 text-base font-medium items-center">
                         <Link to="/" className="hover:text-brand-mint transition">Home</Link>
 
                         {/* Shop Dropdown */}

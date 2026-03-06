@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import FounderImg from '../assets/Founder.webp'
 
 export default function FounderMessage() {
     return (
@@ -12,7 +13,7 @@ export default function FounderMessage() {
                 <div className="w-full md:w-1/3">
                     <div className="aspect-[4/5] overflow-hidden rounded-lg shadow-inner">
                         <img
-                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80"
+                            src={FounderImg}
                             alt="Shasiya MA"
                             className="w-full h-full object-cover"
                         />
