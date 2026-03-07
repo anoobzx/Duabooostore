@@ -11,11 +11,11 @@ export default function FounderMessage() {
         >
             <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12 bg-gray-50 p-8 md:p-12 shadow-sm rounded-lg border border-brand-mint-light">
                 <div className="w-full md:w-1/3">
-                    <div className="aspect-[4/5] overflow-hidden rounded-lg shadow-inner">
+                    <div className="w-full h-auto overflow-hidden rounded-lg shadow-inner">
                         <img
                             src={FounderImg}
                             alt="Shasiya MA"
-                            className="w-full h-full object-cover"
+                            className="w-full h-auto object-contain"
                         />
                     </div>
                 </div>

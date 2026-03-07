@@ -10,6 +10,7 @@ const CATEGORIES = [
     'Girls Set (2-8 Y)',
     'Girls Dress',
     'Boys Set (8-14 Y)',
+    'Girls set (8-14Y)',
     'Accessories'
 ];
 
