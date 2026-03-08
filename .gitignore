@@ -25,10 +25,3 @@ dist-ssr
 
 # Archived scripts
 scripts_archive/
-
-# wrangler files
-.wrangler
-.dev.vars*
-!.dev.vars.example
-.env*
-!.env.example

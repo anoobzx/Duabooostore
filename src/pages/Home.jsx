@@ -182,10 +182,14 @@ export default function Home() {
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
+                        className="flex flex-col items-center gap-5 mt-4"
                     >
-                        <Link to="/" className="bg-brand-gold text-black px-10 py-4 font-bold tracking-widest hover:bg-white transition duration-300 rounded-sm">
+                        <Link to="/" className="bg-brand-gold text-black px-10 py-4 font-bold tracking-widest hover:bg-white transition duration-300 rounded-sm shadow-md">
                             SHOP NOW
                         </Link>
+                        <div className="text-white text-sm md:text-base font-medium tracking-wide bg-black/30 px-5 py-2 rounded-full backdrop-blur-md border border-white/20 shadow-lg flex items-center gap-2">
+                            <span>✨ Free shipping for orders above 100 AED</span>
+                        </div>
                     </motion.div>
                 </div>
 

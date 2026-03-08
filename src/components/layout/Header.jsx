@@ -58,6 +58,10 @@ export default function Header() {
 
     return (
         <>
+            {/* Global Announcement Bar */}
+            <div className="w-full bg-[#FFD700] text-black py-1.5 px-4 text-center text-xs sm:text-sm font-semibold tracking-wide sm:tracking-wider z-50 relative flex items-center justify-center">
+                <span>Free shipping for orders above 100 AED</span>
+            </div>
 
             {/* Main Header */}
             <header
