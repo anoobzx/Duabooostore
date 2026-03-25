@@ -14,8 +14,8 @@ export default function Home() {
     const heroSlides = [
         {
             image: hero1,
-            title: "Ramadan Edit '26",
-            subtitle: "Elegance for the little ones"
+            title: "The Spring Edit",
+            subtitle: "Fresh styles for the little ones (and you too!)"
         },
         {
             image: hero2,
@@ -41,33 +41,35 @@ export default function Home() {
 
     const [currentSlide, setCurrentSlide] = useState(0);
     const [showPromoPopup, setShowPromoPopup] = useState(true);
+    const [newInProducts, setNewInProducts] = useState([]);
 
-    // Helper to get mixed category new products
-    const getMixedNewProducts = () => {
+    useEffect(() => {
         const newItems = productsData.filter(p => p.isNew && !p.isPj);
+        // Shuffle the array so it's random every load
+        const shuffled = [...newItems].sort(() => 0.5 - Math.random());
+        
         const mixed = [];
         const seenCategories = new Set();
 
-        // Pass 1: Get one from each available category
-        for (const p of newItems) {
-            if (!seenCategories.has(p.category)) {
+        for (const p of shuffled) {
+            if (p.image && !seenCategories.has(p.category)) {
                 seenCategories.add(p.category);
                 mixed.push(p);
                 if (mixed.length === 4) break;
             }
         }
 
-        // Pass 2: Fill remaining slots if we didn't get 4 distinct categories
         if (mixed.length < 4) {
-            for (const p of newItems) {
-                if (!mixed.find(m => m.id === p.id)) {
+            for (const p of shuffled) {
+                if (p.image && !mixed.find(m => m.id === p.id)) {
                     mixed.push(p);
                     if (mixed.length === 4) break;
                 }
             }
         }
-        return mixed;
-    };
+        
+        setNewInProducts(mixed);
+    }, []);
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -218,7 +220,8 @@ export default function Home() {
                         'baby sets',
                         'Boys Set (8-14 Y)',
                         'Girls set (8-14Y)',
-                        'Accessories'
+                        'Accessories',
+                        'More Styles'
                     ].map((catName, idx) => {
                         const productWithImage = productsData.find(p => p.category && p.category.toLowerCase() === catName.toLowerCase() && p.image && !p.image.includes('unsplash') && !p.isPj);
                         const catImg = productWithImage ? productWithImage.image : 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&q=80';
@@ -247,10 +250,9 @@ export default function Home() {
                 <div className="container mx-auto px-4">
                     <h2 className="text-center text-2xl font-bold tracking-widest mb-12">NEW IN</h2>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                        {getMixedNewProducts()
-                            .map((product) => (
-                                <ProductCard key={product.id} {...product} />
-                            ))}
+                        {newInProducts.map((product) => (
+                            <ProductCard key={product.id} {...product} />
+                        ))}
                     </div>
                     <div className="text-center mt-12">
                         <Link to="/category/New%20In" className="inline-block border border-black px-8 py-3 font-medium hover:bg-black hover:text-white transition">

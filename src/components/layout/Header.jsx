@@ -11,7 +11,8 @@ const CATEGORIES = [
     'Girls Dress',
     'Boys Set (8-14 Y)',
     'Girls set (8-14Y)',
-    'Accessories'
+    'Accessories',
+    'More Styles'
 ];
 
 export default function Header() {
