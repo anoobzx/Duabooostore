@@ -4,15 +4,16 @@ import { motion } from 'framer-motion'
 import { ArrowLeft, Search as SearchIcon } from 'lucide-react'
 import Fuse from 'fuse.js'
 import ProductCard from '../components/product/ProductCard'
-import productsData from '../data/products.json'
+import { useProducts } from '../context/ProductsContext'
 
 export default function Search() {
+    const { products: productsData, loading, error } = useProducts()
     const [results, setResults] = useState([])
     const location = useLocation()
     const query = new URLSearchParams(location.search).get('q') || ''
 
     useEffect(() => {
-        if (!query.trim()) {
+        if (!query.trim() || !productsData || productsData.length === 0) {
             setResults([])
             return
         }
@@ -31,7 +32,7 @@ export default function Search() {
 
         const fuseResults = fuse.search(query)
         setResults(fuseResults.map(result => result.item))
-    }, [query])
+    }, [query, productsData])
 
     return (
         <motion.div
@@ -61,7 +62,12 @@ export default function Search() {
                 )}
             </div>
 
-            {results.length > 0 ? (
+            {loading ? (
+                <div className="text-center py-24 flex flex-col items-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-gold"></div>
+                    <p className="mt-6 text-gray-500 font-medium">Loading catalog...</p>
+                </div>
+            ) : results.length > 0 ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
                     {results.map((product) => (
                         <ProductCard key={product.id} {...product} />

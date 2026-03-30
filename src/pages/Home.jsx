@@ -8,9 +8,10 @@ import hero2 from '../assets/hero2.webp'
 import hero3 from '../assets/hero3.webp'
 import hero4 from '../assets/hero4.webp'
 import hero5 from '../assets/hero5.webp'
-import productsData from '../data/products.json'
+import { useProducts } from '../context/ProductsContext'
 
 export default function Home() {
+    const { products: productsData, loading, error } = useProducts();
     const heroSlides = [
         {
             image: hero1,
@@ -44,6 +45,8 @@ export default function Home() {
     const [newInProducts, setNewInProducts] = useState([]);
 
     useEffect(() => {
+        if (!productsData || productsData.length === 0) return;
+        
         const newItems = productsData.filter(p => p.isNew && !p.isPj);
         // Shuffle the array so it's random every load
         const shuffled = [...newItems].sort(() => 0.5 - Math.random());
@@ -69,7 +72,7 @@ export default function Home() {
         }
         
         setNewInProducts(mixed);
-    }, []);
+    }, [productsData]);
 
     useEffect(() => {
         const timer = setInterval(() => {

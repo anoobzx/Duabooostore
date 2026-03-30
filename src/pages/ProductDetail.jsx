@@ -2,10 +2,11 @@ import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { MessageCircle, ArrowLeft } from 'lucide-react'
-import productsData from '../data/products.json'
+import { useProducts } from '../context/ProductsContext'
 
 export default function ProductDetail() {
     const { id } = useParams()
+    const { products: productsData, loading, error } = useProducts()
 
     const [product, setProduct] = useState(null)
     const [activeImage, setActiveImage] = useState(0)
@@ -41,7 +42,7 @@ export default function ProductDetail() {
         } else {
             setProduct(null)
         }
-    }, [id])
+    }, [id, productsData])
 
     const handleWhatsAppPurchase = () => {
         if (!product) return;
@@ -55,6 +56,15 @@ Link: ${window.location.href}
     `
         const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
         window.open(whatsappUrl, '_blank')
+    }
+
+    if (loading) {
+        return (
+            <div className="container mx-auto px-4 py-32 text-center min-h-[60vh] flex flex-col items-center justify-center">
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-gold"></div>
+                <p className="mt-6 text-gray-500 font-medium">Loading product details...</p>
+            </div>
+        )
     }
 
     if (!product) {
@@ -127,7 +137,7 @@ Link: ${window.location.href}
                             <button className="text-sm underline text-gray-500 hover:text-black">Size Guide</button>
                         </div>
                         <div className="flex flex-wrap gap-3">
-                            {product.sizes.map(size => (
+                            {product.sizes && product.sizes.map(size => (
                                 <button
                                     key={size}
                                     onClick={() => setSelectedSize(size)}

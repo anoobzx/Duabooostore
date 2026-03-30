@@ -3,10 +3,11 @@ import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft } from 'lucide-react'
 import ProductCard from '../components/product/ProductCard'
-import productsData from '../data/products.json'
+import { useProducts } from '../context/ProductsContext'
 
 export default function Category() {
     const { categoryName } = useParams()
+    const { products: productsData, loading, error } = useProducts()
     const [filteredProducts, setFilteredProducts] = useState([])
     const [sortBy, setSortBy] = useState('featured')
 
@@ -14,6 +15,8 @@ export default function Category() {
     const decodedCategoryName = decodeURIComponent(categoryName)
 
     useEffect(() => {
+        if (!productsData || productsData.length === 0) return;
+
         let matches = []
         if (decodedCategoryName.toLowerCase() === 'new in') {
             // Get all valid new items
@@ -27,7 +30,7 @@ export default function Category() {
             )
         }
         setFilteredProducts(matches)
-    }, [decodedCategoryName])
+    }, [decodedCategoryName, productsData])
 
     const handleSortChange = (e) => {
         const sortType = e.target.value
@@ -81,7 +84,12 @@ export default function Category() {
             </div>
 
             {/* Product Grid */}
-            {filteredProducts.length > 0 ? (
+            {loading ? (
+                <div className="text-center py-24 flex flex-col items-center">
+                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-gold"></div>
+                    <p className="mt-6 text-gray-500 font-medium">Loading collection...</p>
+                </div>
+            ) : filteredProducts.length > 0 ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
                     {filteredProducts.map((product) => (
                         <ProductCard key={product.id} {...product} />
